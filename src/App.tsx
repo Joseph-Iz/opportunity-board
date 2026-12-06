@@ -15,7 +15,7 @@ import {
   X,
 } from 'lucide-react';
 import listings from './listings.json';
-import { calendarFileFor, filterDisciplineLabels, filterTypeLabels, fitsStage, isDeadlineOpen, isRecentlyClosed, type ListingStage, matchesSearch, RECENTLY_CLOSED_DAYS, reportUrlFor, safeOfficialUrl, stageFilterLabels, stageTagLabels } from './listing-rules';
+import { calendarFileFor, filterDisciplineLabels, filterTypeLabels, fitsRegion, fitsStage, isDeadlineOpen, isRecentlyClosed, type ListingStage, matchesSearch, RECENTLY_CLOSED_DAYS, regionFilterLabels, regionTagFor, reportUrlFor, safeOfficialUrl, stageFilterLabels, stageTagLabels } from './listing-rules';
 import { CampusEdition } from './campus';
 import { PrepareGuide } from './prepare';
 import { ConnectorGuide, PrivacyPage } from './policy-pages';
@@ -27,6 +27,7 @@ type Listing = (typeof listings)[number];
 const types = [...filterTypeLabels];
 const disciplines = [...filterDisciplineLabels];
 const stages = [...stageFilterLabels];
+const regions = [...regionFilterLabels];
 const classNameFor = (value: string) => value.toLowerCase().replaceAll(' ', '-');
 const disciplineAccents: Record<string, string> = {
   Poetry: 'var(--plum)',
@@ -143,6 +144,7 @@ function Home({ chrome }: { chrome: ChromeProps }) {
   const [showSaved, setShowSaved] = useState(false);
   const [searchText, setSearchText] = useState('');
   const [activeStage, setActiveStage] = useState('All');
+  const [activeRegion, setActiveRegion] = useState('All');
   const [savedListings, setSavedListings] = useState<Set<string>>(readSavedListings);
   const [shareStatus, setShareStatus] = useState<ShareStatus>(null);
 
@@ -172,17 +174,18 @@ function Home({ chrome }: { chrome: ChromeProps }) {
     .filter((item) => activeType === 'All' || item.type.toLowerCase() === activeType.toLowerCase())
     .filter((item) => activeDiscipline === 'All' || item.discipline.includes(activeDiscipline))
     .filter((item) => fitsStage(item, activeStage))
+    .filter((item) => fitsRegion(item, activeRegion))
     .filter((item) => matchesSearch(item, searchText))
     .sort((a, b) => {
       if (a.deadline === 'rolling') return b.deadline === 'rolling' ? 0 : 1;
       if (b.deadline === 'rolling') return -1;
       return a.deadline.localeCompare(b.deadline);
-    }), [activeType, activeDiscipline, activeStage, savedListings, showSaved, searchText, todayKey]);
+    }), [activeType, activeDiscipline, activeStage, activeRegion, savedListings, showSaved, searchText, todayKey]);
   // Closed calls are kept, not deleted: newest-closed first, for the last RECENTLY_CLOSED_DAYS days.
   const recentlyClosed = useMemo(() => listings
     .filter((item) => isRecentlyClosed(item.deadline, todayKey))
     .sort((a, b) => b.deadline.localeCompare(a.deadline)), [todayKey]);
-  const activeFilterCount = Number(activeType !== 'All') + Number(activeDiscipline !== 'All') + Number(activeStage !== 'All') + Number(showSaved);
+  const activeFilterCount = Number(activeType !== 'All') + Number(activeDiscipline !== 'All') + Number(activeStage !== 'All') + Number(activeRegion !== 'All') + Number(showSaved);
 
   const daysUntil = (deadline: string) => {
     const [year, month, day] = deadline.split('-').map(Number);
@@ -198,6 +201,7 @@ function Home({ chrome }: { chrome: ChromeProps }) {
     setActiveType('All');
     setActiveDiscipline('All');
     setActiveStage('All');
+    setActiveRegion('All');
     setSearchText('');
   };
   const clearAllBrowseFilters = () => {
@@ -308,17 +312,18 @@ function Home({ chrome }: { chrome: ChromeProps }) {
             <FilterGroup label="Type" title="Filter by opportunity type" values={types} selected={activeType} onSelect={(value) => { setActiveType(value); if (value !== 'All') countFilter('type', value); }} testPrefix="type" />
             <FilterGroup label="Discipline" title="Filter by discipline" values={disciplines} selected={activeDiscipline} onSelect={(value) => { setActiveDiscipline(value); if (value !== 'All') countFilter('discipline', value); }} testPrefix="discipline" />
             <FilterGroup label="Career stage" title="Show calls that fit where you are" values={stages} selected={activeStage} onSelect={(value) => { setActiveStage(value); if (value !== 'All') countFilter('stage', value); }} testPrefix="stage" />
+            <FilterGroup label="Where you live" title="Show calls open to people where you live (open-internationally calls appear under both)" values={regions} selected={activeRegion} onSelect={(value) => { setActiveRegion(value); if (value !== 'All') countFilter('region', value); }} testPrefix="region" />
           </div>
 
           <div className="results-toolbar">
             <div className="results-bar" aria-live="polite">
               <p><strong>{visibleListings.length}</strong> {visibleListings.length === 1 ? 'opportunity' : 'opportunities'} to explore</p>
-              {(activeType !== 'All' || activeDiscipline !== 'All' || activeStage !== 'All') && (
-                <span className="active-filter-note">{[activeType !== 'All' && activeType, activeDiscipline !== 'All' && activeDiscipline, activeStage !== 'All' && activeStage].filter(Boolean).join(' · ')}</span>
+              {(activeType !== 'All' || activeDiscipline !== 'All' || activeStage !== 'All' || activeRegion !== 'All') && (
+                <span className="active-filter-note">{[activeType !== 'All' && activeType, activeDiscipline !== 'All' && activeDiscipline, activeStage !== 'All' && activeStage, activeRegion !== 'All' && `${activeRegion} applicants`].filter(Boolean).join(' · ')}</span>
               )}
             </div>
             <div className="results-actions">
-              <button className="clear-button" type="button" onClick={clearAllBrowseFilters} disabled={activeType === 'All' && activeDiscipline === 'All' && activeStage === 'All' && !showSaved && !searchText.trim()} data-testid="button-clear-filters">
+              <button className="clear-button" type="button" onClick={clearAllBrowseFilters} disabled={activeType === 'All' && activeDiscipline === 'All' && activeStage === 'All' && activeRegion === 'All' && !showSaved && !searchText.trim()} data-testid="button-clear-filters">
                 <X size={14} /> Clear all
               </button>
               <button
@@ -520,6 +525,7 @@ function ListingCard({ item, index, days, formatDate, isSaved, onToggleSaved, on
           <span className="type-tag">{item.type}</span>
           {item.fee === 0 && <FeeSticker item={item} extraClass="listing-free-sticker" />}
           <StageTag item={item} />
+          <RegionTag item={item} />
         </div>
         <h3>{item.name}</h3>
         <p className="listing-who"><span>Who can apply:</span> {item.eligibility}</p>
@@ -595,6 +601,13 @@ function downloadCalendarFile(item: Listing) {
   anchor.click();
   anchor.remove();
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+// UK and international calls carry a small place tag; US-only calls (the usual case) carry none.
+function RegionTag({ item }: { item: Listing }) {
+  const label = regionTagFor(item as { region?: string; regionNote?: string });
+  if (!label) return null;
+  return <span className="stage-tag region-tag" data-testid="region-tag">{label}</span>;
 }
 
 // Only the two limiting tags show on the card; "open to all" is the usual case and stays in Details.

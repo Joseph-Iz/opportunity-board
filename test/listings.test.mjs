@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { filterDisciplineLabels, filterTypeLabels, isDeadlineOpen, isRecentlyClosed, RECENTLY_CLOSED_DAYS } from '../src/listing-rules.ts';
+import { filterDisciplineLabels, filterTypeLabels, isDeadlineOpen, isRecentlyClosed, listingRegions, RECENTLY_CLOSED_DAYS } from '../src/listing-rules.ts';
 
 const listingsUrl = new URL('../src/listings.json', import.meta.url);
 const listings = JSON.parse(await readFile(listingsUrl, 'utf8'));
@@ -121,6 +121,18 @@ test('every open listing has a career-stage tag the filter understands', () => {
       assert.ok(['early', 'open', 'established'].includes(listing.stage), `${listing.name} has an unknown stage "${listing.stage}"`);
     } else {
       assert.ok(listing.deadline !== 'rolling' && listing.deadline < today, `${listing.name} is open but has no "stage" tag`);
+    }
+  }
+});
+
+test('every listing region is one the "Where you live" filter understands', () => {
+  for (const listing of listings) {
+    if (Object.hasOwn(listing, 'region')) {
+      assert.ok(listingRegions.includes(listing.region), `${listing.name} has an unknown region "${listing.region}"`);
+    }
+    if (Object.hasOwn(listing, 'regionNote')) {
+      assert.equal(listing.region, 'UK', `${listing.name} has a regionNote, which only UK listings use`);
+      assert.ok(typeof listing.regionNote === 'string' && listing.regionNote.trim().length > 0, `${listing.name} has an empty regionNote`);
     }
   }
 });

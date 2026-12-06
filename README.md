@@ -17,7 +17,7 @@ Visitors can flag a problem with any listing through a short anonymous form (lin
 
 The scan looks for calls at every career stage, with emerging and early-career calls first and at most three that need a track record per run. Each candidate's evidence notes its stage, which becomes the listing's `stage` field.
 
-Listings must be free to apply, open to US adults nationwide (relocation for a program is fine), and verifiable on the organization's own site. "Free" means free to submit online: a call whose only no-fee route is postal mail is left off, because printing and postage are a cost in everything but name. Where a call is free on the route the listing covers but charges on another — a genre, a contest, an optional add-on — the listing says so on its face rather than claiming an unqualified "No fee".
+Listings must be free to apply, open to US adults nationwide (relocation for a program is fine), and verifiable on the organization's own site. Since December 2026 the board also lists calls for people in the UK: open across the UK, or to residents of one UK nation (England, Scotland, Wales or Northern Ireland), never just one city or region. Calls open worldwide are marked as open internationally, and the board's "Where you live" filter shows each visitor the calls open to them. "Free" means free to submit online: a call whose only no-fee route is postal mail is left off, because printing and postage are a cost in everything but name. Where a call is free on the route the listing covers but charges on another — a genre, a contest, an optional add-on — the listing says so on its face rather than claiming an unqualified "No fee".
 
 ## Run it locally
 
@@ -54,6 +54,8 @@ Each opportunity is one object in `src/listings.json`:
 | `stage` | Required on open listings. `early` (capped by experience: no book yet, a limit on productions, "emerging"), `open` (any career stage), or `established` (needs a track record). Drives the Career stage filter: Student = early or open with no `studentNote`; Starting out = early or open; Established = open or established |
 | `studentNote` | Optional. One sentence when degree students (or most undergraduates) can't apply, shown in the listing's details. The Student filter leaves these out |
 | `aiPolicy` | Optional. One sentence on what the call says about AI-assisted work, shown in the listing's details. Add it only when the official page states it |
+| `region` | Optional. Where applicants can live: `UK` or `International` (open in both the US and UK, or worldwide). Leave it out for calls open to US adults, the usual case. Drives the "Where you live" filter and the place tag on the card |
+| `regionNote` | Optional, UK listings only. A short place limit shown as the card's tag instead of "UK", such as `Scotland only` or `UK & Ireland` |
 
 Run `npm test` after editing.
 

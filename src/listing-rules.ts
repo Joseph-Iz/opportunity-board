@@ -61,7 +61,7 @@ export function reportUrlFor(listingName?: string): string {
 // Accents and capital letters are ignored, so "chapbook" finds "Chapbook" and "resume" finds "résumé".
 type Searchable = {
   name: string; type: string; discipline: string[]; award: string; eligibility: string; note: string;
-  feeCondition?: string; pays?: string; aiPolicy?: string; disclaimer?: string;
+  feeCondition?: string; pays?: string; aiPolicy?: string; disclaimer?: string; region?: string; regionNote?: string;
 };
 
 const fold = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -72,6 +72,7 @@ export function matchesSearch(item: Searchable, query: string): boolean {
   const haystack = fold([
     item.name, item.type, item.discipline.join(' '), item.award, item.eligibility, item.note,
     item.feeCondition ?? '', item.pays ?? '', item.aiPolicy ?? '', item.disclaimer ?? '',
+    item.region ?? '', item.regionNote ?? '',
   ].join(' '));
   return words.every((word) => haystack.includes(word));
 }
@@ -138,4 +139,26 @@ export function fitsStage(item: { stage?: string; studentNote?: string }, filter
     case 'Established': return stage !== 'early';
     default: return true;
   }
+}
+
+// Where applicants can live. Most listings are open to US adults nationwide, so a listing with no
+// region counts as "US". UK calls (added Dec 2026) carry region "UK", and a call open to people in
+// both countries or worldwide carries "International". A UK call limited to one nation, or that
+// also takes Ireland, says so in regionNote ("Scotland only", "UK & Ireland").
+export const listingRegions = ['US', 'UK', 'International'] as const;
+export type ListingRegion = (typeof listingRegions)[number];
+
+export const regionFilterLabels = ['All', 'US', 'UK'] as const;
+
+export function fitsRegion(item: { region?: string }, filter: string): boolean {
+  if (filter === 'All') return true;
+  const region = item.region ?? 'US';
+  return region === 'International' || region === filter;
+}
+
+// The short tag shown on a card. US listings carry none, since that is the usual case.
+export function regionTagFor(item: { region?: string; regionNote?: string }): string | null {
+  if (item.region === 'UK') return item.regionNote?.trim() || 'UK';
+  if (item.region === 'International') return 'Open internationally';
+  return null;
 }
