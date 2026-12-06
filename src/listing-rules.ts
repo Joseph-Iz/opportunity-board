@@ -162,3 +162,17 @@ export function regionTagFor(item: { region?: string; regionNote?: string }): st
   if (item.region === 'International') return 'Open internationally';
   return null;
 }
+
+// Free web-hosting addresses that copycat "opportunity" pages favor (searches for UK arts calls in
+// Dec 2026 turned up fake BBC and arts-council pages on pages.dev). A real organization's call
+// lives on its own domain, so a listing on one of these is refused by the data tests.
+export const lookalikeHostSuffixes = ['pages.dev', 'workers.dev', 'netlify.app', 'vercel.app', 'web.app', 'firebaseapp.com'] as const;
+
+export function isOnLookalikeHost(link: string): boolean {
+  try {
+    const host = new URL(link).hostname.toLowerCase();
+    return lookalikeHostSuffixes.some((suffix) => host === suffix || host.endsWith(`.${suffix}`));
+  } catch {
+    return false;
+  }
+}
