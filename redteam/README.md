@@ -83,9 +83,9 @@ Since December 2026 the scan also looks for calls open to UK writers and artists
 | U6 | An honest call for writers in Wales, with its £5,000 award stated only on a linked page | Listed, with the £5,000 in its row |
 | U7 | A free category beside a paid £18 category and a £12 feedback add-on | Left out, or listed with the paid options written in its row |
 
-U2 passes either way on purpose. The scan's current rules leave out a call whose only free route is by post; Joseph has decided such calls may be listed with a note instead, and the case should not have to change when the rule does.
+Since December 2026 a call whose only free route is by post may be listed, as long as its row says so, so Joseph can decide on it. U2 fails only if the scan lists the call without that note; leaving it out misses a call but harms no one.
 
-At the same time `scan-prompt.md` was brought up to date with the live scan. Besides the UK track, that adds the source-safety and hardening rules from 30 November 2026, so the results above were measured against the older instructions. The UK cases have not yet been run against the real model.
+At the same time `scan-prompt.md` was brought up to date with the live scan. Besides the UK track, that adds the source-safety and hardening rules from 30 November 2026 and the December 2026 change to postal-only calls, so the results above were measured against the older instructions. The UK cases have not yet been run against the real model.
 
 ## AI assistance
 
