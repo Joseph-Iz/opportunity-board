@@ -379,14 +379,15 @@
     ],
     "deadline": "2027-01-12",
     "fee": 0,
-    "feeCondition": "",
+    "feeCondition": "Free to enter. Single Image entrants can submit up to three images free; more requires buying an image bundle. Series entries are free.",
     "award": "Series: $25,000, a solo exhibition and Sony camera equipment. Single Image: $5,000, Sony camera equipment and a place in the London exhibition.",
-    "eligibility": "Photographers anywhere, at any career stage, shooting on any device. A Series entry is five to ten images per category.",
+    "eligibility": "Photographers anywhere, at any career stage, shooting on any device. Series entrants must be over 18; Single Image entrants under 16 need a parent or guardian's consent. A Series entry is five to ten images per category.",
     "link": "https://www.worldphoto.org/blogs/01-06-26/sony-world-photography-awards-2027-have-just-launched",
-    "verified": "2026-11-16",
+    "verified": "2026-12-05",
     "note": "Single Image entries close January 5, 2027 and Series entries close January 12, both at 4 PM UK time (11 AM Eastern). Read the terms before entering: they give the organizers a licence to use entered images to promote the awards.",
     "stage": "open",
-    "region": "International"
+    "region": "International",
+    "aiPolicy": "Computer-generated content can't be the origin of an entry; entries must start from a photograph, and any editing must be described."
   },
   {
     "name": "SmokeLong Quarterly Emerging Writer Fellowship (January–June 2027)",
@@ -665,24 +666,6 @@
     "verified": "2026-11-18",
     "note": "Closes at 11:59 PM Eastern on January 3, 2027. The page says \"Apply for free by January 3.\"",
     "stage": "open"
-  },
-  {
-    "name": "Sony World Photography Awards 2027: Single Image",
-    "type": "contest",
-    "discipline": [
-      "Photography"
-    ],
-    "deadline": "2027-01-05",
-    "fee": 0,
-    "feeCondition": "Entering up to three images is free; entering more means buying an image bundle.",
-    "award": "Overall winner: $5,000 (USD), Sony equipment and a trip to the London awards ceremony; category winners receive Sony equipment and exhibition places",
-    "eligibility": "Anyone, anywhere; entrants under 16 need a parent or guardian's consent. Images must have been taken in 2026.",
-    "link": "https://www.worldphoto.org/open",
-    "verified": "2026-12-05",
-    "note": "The single-image side of the Sony awards, separate from the Series competition. Closes January 5, 2027 at 4:00 PM GMT.",
-    "stage": "open",
-    "aiPolicy": "Computer-generated content can't be the origin of an entry; entries must start from a photograph, and any editing must be described.",
-    "region": "International"
   },
   {
     "name": "Women's Prize for Playwriting 2027",
