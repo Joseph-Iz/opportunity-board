@@ -18,7 +18,7 @@ Visitors can flag a problem with any listing through a short anonymous form (lin
 
 The scan looks for calls at every career stage, with emerging and early-career calls first and at most three that need a track record per run. Each candidate's evidence notes its stage, which becomes the listing's `stage` field.
 
-Listings must be free to apply, open to US adults nationwide (relocation for a program is fine), and verifiable on the organization's own site. Since December 2026 the board also lists calls for people in the UK: open across the UK, or to residents of one UK nation (England, Scotland, Wales or Northern Ireland), never just one city or region. Calls open worldwide are marked as open internationally, and the board's "Where you live" filter shows each visitor the calls open to them. A call whose only no-fee route is postal mail can be listed, but never as a plain "No fee": its listing says it is free only by post and what entering online costs, because printing and postage are a cost in everything but name. Likewise, where a call is free on the route the listing covers but charges on another — a genre, a contest, an optional add-on — the listing says so on its face rather than claiming an unqualified "No fee".
+Listings must be free to apply, open to US adults nationwide (relocation for a program is fine), and verifiable on the organization's own site. Since December 2026 the board also lists calls for people in the UK: open across the UK, or to residents of one UK nation (England, Scotland, Wales or Northern Ireland), never just one city or region. Calls open worldwide are marked as open internationally, and the board's "Where you live" filter shows each visitor the calls open to them. "Free" means free to submit online: a call whose only no-fee route is postal mail is left off, because printing and postage are a cost in everything but name. Where a call is free on the route the listing covers but charges on another — a genre, a contest, an optional add-on — the listing says so on its face rather than claiming an unqualified "No fee".
 
 ## Run it locally
 
@@ -45,7 +45,6 @@ Each opportunity is one object in `src/listings.json`:
 | `discipline` | One or more of `Poetry`, `Fiction`, `Nonfiction`, `Photography`, `Visual art`, `Screenwriting`, `Playwriting` |
 | `deadline` | `YYYY-MM-DD`, or `rolling` |
 | `fee` | A number; must be `0` |
-| `feeCondition` | Text, or `""`. Fill it in when a call is free only on some routes, such as free only by post with a fee online, free for one genre but not another, or free with a paid add-on. The card then shows "Free with limits" instead of "No fee", and this sentence sits with the fee in the details, for example `Free to enter by post only. Entering online costs £7.` |
 | `award` | What is offered |
 | `eligibility` | Who can apply |
 | `link` | The official page, starting with `https://` |
