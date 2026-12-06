@@ -547,23 +547,6 @@
     "stage": "early"
   },
   {
-    "name": "The Leah Playwriting Prize 2027",
-    "type": "contest",
-    "discipline": [
-      "Playwriting"
-    ],
-    "deadline": "2026-12-15",
-    "fee": 0,
-    "feeCondition": "",
-    "award": "$5,000, plus a public reading and summer workshop at Vassar College's Powerhouse Theater in 2027.",
-    "eligibility": "Emerging women, trans and non-binary playwrights anywhere in the world, with one completed full-length play in English.",
-    "link": "https://leahryanfund.org/apply-the-leah/",
-    "verified": "2026-11-18",
-    "note": "Closes December 15 or as soon as 400 applications arrive, whichever comes first. The page says \"There is no fee to apply.\"",
-    "stage": "early",
-    "region": "International"
-  },
-  {
     "name": "Jerome Fellowship 2027–29 (Playwrights' Center)",
     "type": "fellowship",
     "discipline": [
