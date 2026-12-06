@@ -45,8 +45,9 @@ export function talliesFor(message: unknown, listingNames: Set<string>, filterVa
 
   switch (m.event) {
     case 'view': {
-      if (!isOneOf(pageNames, m.page) || typeof m.returning !== 'boolean') return null;
-      const tallies: Tally[] = [{ event: 'view', detail: `${m.page}|${m.returning ? 'returning' : 'new'}` }];
+      // Views are counted per page only. (Older pages also sent "returning"; it is ignored.)
+      if (!isOneOf(pageNames, m.page)) return null;
+      const tallies: Tally[] = [{ event: 'view', detail: m.page }];
       // Where the visit came from, as a bare site name like "bsky.app" (never a full address).
       if (typeof m.source === 'string' && /^[a-z0-9.-]{1,80}$/.test(m.source) && m.source.includes('.')) {
         tallies.push({ event: 'source', detail: m.source.replace(/^www\./, '') });

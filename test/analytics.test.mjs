@@ -20,16 +20,16 @@ const post = (body, headers = {}) => new Request('https://callboard.smythbook.co
   body: typeof body === 'string' ? body : JSON.stringify(body),
 });
 
-test('a page view counts the page, new or returning, and the source site', () => {
+test('a page view counts the page and the source site, never new or returning', () => {
   assert.deepEqual(talliesFor({ event: 'view', page: 'board', returning: true, source: 'www.bsky.app' }, names, filters), [
-    { event: 'view', detail: 'board|returning' },
+    { event: 'view', detail: 'board' },
     { event: 'source', detail: 'bsky.app' },
   ]);
 });
 
 test('a source that is a full address or free text is dropped, not stored', () => {
   assert.deepEqual(talliesFor({ event: 'view', page: 'board', returning: false, source: 'https://x.com/someone?id=1' }, names, filters), [
-    { event: 'view', detail: 'board|new' },
+    { event: 'view', detail: 'board' },
   ]);
 });
 
@@ -44,7 +44,6 @@ test('unknown events, pages, places and filter values are refused', () => {
   for (const bad of [
     { event: 'identify', user: 'x' },
     { event: 'view', page: 'admin', returning: false },
-    { event: 'view', page: 'board' },
     { event: 'report', place: 'popup' },
     { event: 'filter', group: 'type', value: 'Anything' },
     [],

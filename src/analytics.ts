@@ -2,8 +2,7 @@
 //
 // It sends Callboard's own server a tiny note when a page is viewed or a button is used, such as
 // "the board was opened, by a returning visitor" or "someone clicked through to this listing".
-// No cookies and no ID. To tell a first visit from a return, this browser keeps the date of its
-// first visit in local storage; that date is never sent, only "new" or "returning".
+// No cookies, no ID and nothing stored in the browser for counting.
 // Visitors whose browser asks sites not to track them (Global Privacy Control or Do Not Track)
 // send nothing at all.
 
@@ -23,20 +22,10 @@ function counterAllowed(): boolean {
   return true;
 }
 
-const todayKey = () => new Date().toISOString().slice(0, 10);
-
-// Worked out once per page load, so every view in one visit is labelled the same way.
-let returningVisit: boolean | null = null;
-function isReturning(): boolean {
-  if (returningVisit !== null) return returningVisit;
-  try {
-    const first = localStorage.getItem(firstVisitKey);
-    if (!first) localStorage.setItem(firstVisitKey, todayKey());
-    returningVisit = Boolean(first) && first !== todayKey();
-  } catch {
-    returningVisit = false; // Storage blocked: count the visit as new.
-  }
-  return returningVisit;
+// Earlier versions kept a first-visit date in the browser to tell new visits from returns.
+// That was dropped; clear any date left behind.
+function clearOldFirstVisitDate() {
+  try { localStorage.removeItem(firstVisitKey); } catch { /* storage blocked: nothing to clear */ }
 }
 
 // The site the visitor arrived from, as a bare name like "bsky.app", only on the first view.
@@ -63,7 +52,10 @@ function send(message: Record<string, unknown>) {
   }
 }
 
-export const countView = (page: PageName) => send({ event: 'view', page, returning: isReturning(), source: arrivalSource() });
+export const countView = (page: PageName) => {
+  clearOldFirstVisitDate();
+  send({ event: 'view', page, source: arrivalSource() });
+};
 export const countOfficialClick = (listing: string) => send({ event: 'official', listing });
 export const countReportClick = (place: ReportPlace, listing?: string) => send({ event: 'report', place, listing });
 export const countSave = (listing: string) => send({ event: 'save', listing });

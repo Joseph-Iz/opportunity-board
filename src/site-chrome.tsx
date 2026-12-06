@@ -153,7 +153,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <span className="footer-squiggle" aria-hidden="true">〰</span>
       <p>
-        Always check the official page before submitting. Real opportunities never ask you to pay to be considered.{' '}
+        Every opportunity listed here has a free way to apply. Always check the official page and deadline before submitting.{' '}
         <a className="footer-report" href={reportUrlFor()} target="_blank" rel="noopener noreferrer" onClick={() => countReportClick('footer')}>Spot a problem? Report a listing<span className="sr-only"> (opens in a new tab)</span></a>
         <br />
         <a className="footer-report" href="#claude">Use Callboard in Claude</a>
