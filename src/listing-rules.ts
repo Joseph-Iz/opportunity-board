@@ -34,7 +34,7 @@ export function isRecentlyClosed(deadline: string, todayKey: string): boolean {
 }
 
 export function safeOfficialUrl(link: string): string | null {
-  // Listing data is reviewed by a person, but the page still refuses anything other than a
+  // Listing data is checked before it is published, but the page still refuses anything other than a
   // plain https web address, so a bad entry can never become a script link (javascript:),
   // an embedded data: page, an insecure http page, or a URL hiding a login (user:pass@).
   try {

@@ -128,7 +128,7 @@ export function CampusEdition({ chrome }: { chrome: ChromeProps }) {
           <div className="campus-hero-copy">
             <p className="campus-eyebrow">Campus edition <span>Preview</span></p>
             <h1 id="campus-title">The University of Utah, on one board.</h1>
-            <p className="campus-lede">Campus, Utah and national opportunities for student writers and artists in one place. Every listing is checked by a person against the official page, and each campus call comes with a first step.</p>
+            <p className="campus-lede">Campus, Utah and national opportunities for student writers and artists in one place. Every listing is checked against the official page, and each campus call comes with a first step.</p>
             <p className="campus-disclaimer">
               <Info size={15} aria-hidden="true" />
               <span>This is a preview built by Callboard from public pages. It is not affiliated with or endorsed by the University of Utah.</span>
@@ -251,7 +251,7 @@ export function CampusEdition({ chrome }: { chrome: ChromeProps }) {
             </div>
             <div className="adds-card">
               <strong>The same checks as the main board</strong>
-              <p>A person reads the official page, the check date is shown, and anything unclear on that page is said plainly on the card.</p>
+              <p>Each listing is checked against the official page, the check date is shown, and anything unclear on that page is said plainly on the card.</p>
             </div>
           </div>
         </section>
