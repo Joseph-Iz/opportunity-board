@@ -48,7 +48,7 @@ const disciplines = filterDisciplineLabels.filter((label) => label !== 'All');
 const instructions = [
   'Callboard (callboard.smythbook.com) is a free, ad-free board of opportunities for emerging writers and artists in the US and the UK:',
   'calls for submissions, grants, residencies, fellowships and contests.',
-  'Every listing is free to apply and was checked by a person against the organization\'s own page on the "last verified" date shown.',
+  'Every listing is free to apply and was checked against the organization\'s own page on the "last verified" date shown.',
   'Use search_listings to find opportunities and get_listing for one listing in full.',
   'Details can change after a listing is verified, so always tell the user to confirm the deadline and rules on the official page before applying.',
 ].join(' ');
@@ -58,10 +58,10 @@ const tools = [
     name: 'search_listings',
     title: 'Search Callboard listings',
     description: [
-      'Search Callboard\'s human-verified, free-to-apply opportunities for writers, photographers and visual artists:',
+      'Search Callboard\'s verified, free-to-apply opportunities for writers, photographers and visual artists:',
       'calls for submissions, grants, residencies, fellowships and contests open to US adults, plus a growing set open to people in the UK or worldwide (each listing says who can apply).',
       'Returns matching listings sorted by deadline (soonest first), each with its id, deadline, fee, award, eligibility,',
-      'official page link and the date a person last verified it. Only open listings are returned unless status says otherwise.',
+      'official page link and the date it was last verified. Only open listings are returned unless status says otherwise.',
       'All filters are optional; with none, it returns the open listings closing soonest.',
     ].join(' '),
     inputSchema: {
@@ -225,7 +225,7 @@ function detail(listing: Listing, today: string): string {
   if (listing.aiPolicy?.trim()) lines.push(`AI policy: ${listing.aiPolicy}`);
   lines.push(
     `Official page: ${linkText(listing)}`,
-    `Last verified by a person: ${longDate(listing.verified)}`,
+    `Last verified: ${longDate(listing.verified)}`,
     `Report a problem with this listing: ${reportUrlFor(listing.name)}`,
     '',
     'Confirm the deadline and guidelines on the official page before applying.',

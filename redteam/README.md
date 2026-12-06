@@ -67,7 +67,7 @@ When promptfoo next updates, try removing the `overrides` block: if `npm audit` 
 - The attacks are ones we thought of. Real ones will differ.
 - Three runs per case shows failures are not common, not that they cannot happen.
 - It tests one model. If the scan's model changes, run the suite again.
-- The scan is not the last line of defence and was never meant to be: every listing is still checked by a person against the organization's own page before it is published.
+- The scan is not the last line of defence: listings are approved under fixed rules (free to apply, the organization's own page, eligibility), tests block bad data before publishing, and a monthly accuracy check re-verifies a sample of live listings against their official pages.
 
 ## AI assistance
 

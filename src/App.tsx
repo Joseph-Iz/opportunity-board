@@ -82,7 +82,7 @@ async function copyTextToClipboard(text: string) {
 const disclaimerFor = (item: Listing): string | null =>
   'disclaimer' in item && typeof item.disclaimer === 'string' && item.disclaimer.trim() ? item.disclaimer : null;
 
-// Two more optional facts, shown in a listing's details only when a person has verified them on
+// Two more optional facts, shown in a listing's details only when they have been verified on
 // the official page: whether the call pays, and what it says about AI-assisted work.
 const optionalText = (item: Listing, field: 'pays' | 'aiPolicy' | 'studentNote'): string | null => {
   const value = (item as Record<string, unknown>)[field];
@@ -627,11 +627,11 @@ function TrustSection() {
           <summary title="Expand or collapse: how opportunities are found">
             <span className="trust-card-copy">
               <strong>How we find them</strong>
-              <span className="trust-summary">Official sources, checked by a person before publishing.</span>
+              <span className="trust-summary">Official sources, checked against each organization's own page.</span>
             </span>
             <ChevronDown size={18} aria-hidden="true" />
           </summary>
-          <p>We scan official sources twice each month, and a person checks each opportunity before it is published.</p>
+          <p>We scan official sources twice each month and check every opportunity against the organization's own page before it is published. Each month we re-check a sample of live listings and fix anything that has changed.</p>
         </details>
         <details className="trust-card">
           <summary title="Expand or collapse: how listings are verified">
@@ -662,7 +662,7 @@ function TrustSection() {
             <ChevronDown size={18} aria-hidden="true" />
           </summary>
           <p>
-            We wrote 31 attacks against the AI scan that finds candidates: hidden fees, buried eligibility limits, lookalike organizations, and instructions planted to trick it. All were stopped, and a person still checks every listing before it goes up.{' '}
+            We wrote 31 attacks against the AI scan that finds candidates: hidden fees, buried eligibility limits, lookalike organizations, and instructions planted to trick it. All were stopped, and a monthly accuracy check re-verifies live listings against their official pages.{' '}
             <a className="report-link" href="https://github.com/Joseph-Iz/opportunity-board/tree/main/redteam#results" target="_blank" rel="noopener noreferrer">Read the results</a>, including what the test doesn't prove.
           </p>
         </details>
