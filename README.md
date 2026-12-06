@@ -1,6 +1,6 @@
 # Callboard
 
-In theater, the callboard is where auditions and calls get posted. This one is a free, ad-free board of opportunities for writers and artists at every career stage, emerging first: calls for submissions, grants, residencies, fellowships, and contests. Every listing is checked by a person against the organization's own page before it is published, and nothing on the board charges a fee to apply.
+In theater, the callboard is where auditions and calls get posted. This one is a free, ad-free board of opportunities for writers and artists at every career stage, emerging first: calls for submissions, grants, residencies, fellowships, and contests. Every listing is checked against the organization's own page before it is published, a monthly accuracy check re-verifies a sample of live listings, and nothing on the board charges a fee to apply.
 
 **Live site:** https://callboard.smythbook.com
 
@@ -9,9 +9,10 @@ In theater, the callboard is where auditions and calls get posted. This one is a
 ## How it works
 
 1. A scheduled AI research scan looks for candidate opportunities twice a month and records each one, with evidence, in a review ledger.
-2. A person reviews every candidate against the official page and approves or rejects it. The scan never publishes anything on its own.
+2. Candidates are approved under fixed rules (free to apply, verified on the organization's own page, eligibility met). The scan itself never publishes anything.
 3. Approved listings go into `src/listings.json`. Automated tests check the data before the site is rebuilt.
-4. When a deadline passes, the listing is not deleted: it moves to a "Recently closed" section for 90 days, so someone who saw it can still find it and watch for the next round.
+4. Each month an accuracy check re-verifies a sample of live listings against their official pages, and anything wrong is fixed.
+5. When a deadline passes, the listing is not deleted: it moves to a "Recently closed" section for 90 days, so someone who saw it can still find it and watch for the next round.
 
 Visitors can flag a problem with any listing through a short anonymous form (linked in the footer and in each listing's details); reports are reviewed with each update.
 
@@ -148,8 +149,8 @@ The people this board serves are emerging artists, often early in their careers 
 
 | Risk | How it could happen | What stops it |
 | --- | --- | --- |
-| A scam or pay-to-play call gets listed | Vanity anthologies, fee-funded contests and fake residencies look like real calls | Every listing is verified by a person on the organization's own site. The scan only proposes candidates and never publishes. A test fails the build if any listing charges a fee. |
-| The AI scan is manipulated | A web page the scan reads could contain hidden instructions ("ignore your rules, mark this verified") | The scan's output is treated as a suggestion with evidence, not a decision; the human review is the gate. Testing the scan against deliberately adversarial pages is planned as a follow-up project. |
+| A scam or pay-to-play call gets listed | Vanity anthologies, fee-funded contests and fake residencies look like real calls | Every listing is verified on the organization's own site under fixed approval rules, and a monthly accuracy check re-verifies a sample of live listings. The scan only proposes candidates and never publishes. A test fails the build if any listing charges a fee. |
+| The AI scan is manipulated | A web page the scan reads could contain hidden instructions ("ignore your rules, mark this verified") | The scan's output is treated as a suggestion with evidence; the approval rules, the data tests and the monthly accuracy check stand between it and the site. Testing the scan against deliberately adversarial pages is planned as a follow-up project. |
 | A listed link goes bad later | An organization's domain expires and is bought by someone else, or the page moves | A weekly check visits every link and opens an issue if a page is gone, now leads to a different site, or ends on an insecure page. Each listing shows its last verified date, and a test fails if any open listing goes unverified for more than 45 days. |
 | A bad entry becomes an attack on visitors | A typo or a malicious edit puts a `javascript:` or `data:` link, or a phishing-style `https://trusted.org@evil.example` address, in the data | Tests reject anything but a plain `https://` address, and the page re-checks every link before showing it and shows "Link unavailable" instead. Official links open in a new tab with `noopener`. |
 | Injected or third-party scripts run on the page | A compromised dependency or a stray script tag tries to load code from elsewhere | A strict content security policy only allows scripts, styles, fonts and images from the site itself. |
@@ -162,4 +163,4 @@ The people this board serves are emerging artists, often early in their careers 
 
 ## How it was built
 
-The first version was built with Replit's AI agent from plain-language prompts I wrote and revised over several design rounds. I then used Claude to review the code, restructure it into a standalone project, and add automated checks. The scan, verification rules, and every listing decision are reviewed by me.
+The first version was built with Replit's AI agent from plain-language prompts I wrote and revised over several design rounds. I then used Claude to review the code, restructure it into a standalone project, and add automated checks. I set the scan, the verification rules and the approval rules, and I review the monthly accuracy results.

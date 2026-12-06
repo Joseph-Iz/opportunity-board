@@ -153,7 +153,7 @@ export function ConnectorGuide({ chrome }: { chrome: ChromeProps }) {
               <h2>Good to know</h2>
               <ul>
                 <li>It covers the national board. The campus edition preview isn't included.</li>
-                <li>Each result shows the date a person last checked it. Always confirm the deadline and rules on the official page before you apply.</li>
+                <li>Each result shows the date it was last checked against the official page. Always confirm the deadline and rules on the official page before you apply.</li>
                 <li>Other AI apps that support MCP connectors can use the same address.</li>
               </ul>
               <p>See the <a className="report-link" href="#privacy">privacy policy</a>. Problem or question? <ContactLine />.</p>

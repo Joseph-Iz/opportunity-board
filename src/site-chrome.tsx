@@ -99,7 +99,7 @@ export function Masthead({ view, darkMode, toggleTheme, updated }: ChromeProps &
           <span className="wordmark-mark" aria-hidden="true">c<span>.</span></span>
           <span>Callboard</span>
         </a>
-        <p className="header-promise">Good things for people who make things. Every call is free to apply and checked by a person.</p>
+        <p className="header-promise">Good things for people who make things. Every call is free to apply and checked against its official page.</p>
         {/* Phones only: the header button above shrinks to a bare flag there, so this labeled link
             keeps "Report a problem" visible at the top of the board on small screens too. */}
         <a className="header-report-row" href={reportUrlFor()} target="_blank" rel="noopener noreferrer" onClick={() => countReportClick('header')} data-testid="link-header-report-mobile">
