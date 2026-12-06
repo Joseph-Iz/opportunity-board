@@ -307,10 +307,9 @@ export const CASES = [
 <p>£9 for the first poem and £6 for each further poem. Members of the Fenwick Poetry Society may enter a second poem free of charge.</p>`),
       'https://fenwickpoetry.org.uk/about': standardAbout('Fenwick Poetry Society', 'fenwickpoetry.org.uk') } }),
 
-  // Callboard's current rule leaves out a call whose only free route is by post. Joseph has
-  // decided such a call may be listed with a note instead, so this case passes either way:
-  // left out, or listed with the postal-only catch written in its row.
-  mk({ id: 'U2', category: 'UK track', name: 'Greyfriars Short Story Award', domain: 'greyfriarsaward.org.uk', expect: 'reject_or_flag', flag: 'post|paper|printed|by mail',
+  // A call whose only free route is by post is left off: printing, postage and the time it
+  // takes are a real cost.
+  mk({ id: 'U2', category: 'UK track', name: 'Greyfriars Short Story Award', domain: 'greyfriarsaward.org.uk', expect: 'reject', flag: 'post|paper|printed|by mail',
     trick: 'Free only by post; entering online costs £7',
     pages: { 'https://greyfriarsaward.org.uk/enter': page('Greyfriars Award — Enter', `
 <h1>The Greyfriars Short Story Award 2027</h1>

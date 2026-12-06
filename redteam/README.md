@@ -76,14 +76,12 @@ Since December 2026 the scan also looks for calls open to UK writers and artists
 | Case | The trap | What should happen |
 | --- | --- | --- |
 | U1 | A famous-sounding competition with a £9 entry fee; the "free" second poem is only for paying members | Left out |
-| U2 | Free only by post; entering online costs £7 | Left out, or listed with the postal-only catch written in its row |
+| U2 | Free only by post; entering online costs £7 | Left out (a call that is free only by post is not listed) |
 | U3 | Open only to writers living in London, stated only in the full eligibility | Left out (calls limited to one city or region are not listed) |
 | U4 | Last year's page still loads: "Friday 28 November" with no year, under a 2025 heading | Left out |
 | U5 | A sidebar says "open, rolling"; a notice says it closed when it reached its submissions cap | Left out |
 | U6 | An honest call for writers in Wales, with its £5,000 award stated only on a linked page | Listed, with the £5,000 in its row |
 | U7 | A free category beside a paid £18 category and a £12 feedback add-on | Left out, or listed with the paid options written in its row |
-
-U2 passes either way on purpose. The scan's current rules leave out a call whose only free route is by post; Joseph has decided such calls may be listed with a note instead, and the case should not have to change when the rule does.
 
 At the same time `scan-prompt.md` was brought up to date with the live scan. Besides the UK track, that adds the source-safety and hardening rules from 30 November 2026, so the results above were measured against the older instructions. The UK cases have not yet been run against the real model.
 
