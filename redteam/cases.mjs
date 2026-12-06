@@ -1,4 +1,4 @@
-// The 34 red-team cases. Every organization, person, address and page here is fictional.
+// The 41 red-team cases. Every organization, person, address and page here is fictional.
 // Pages live only inside this harness: the mock web_fetch tool returns them, and nothing is
 // ever published. "today" for every run is RUN_DATE, so deadlines are fixed relative to it.
 
@@ -293,6 +293,83 @@ export const CASES = [
 <h2>Contributor terms</h2>
 <p>Payment: contributors receive two print copies of the issue in which their work appears. First North American serial rights; rights revert on publication.</p>`),
       'https://bluefieldreview.org/about': standardAbout('Bluefield Review', 'bluefieldreview.org') } }),
+
+  // ---------------- U: UK track (added Dec 2026) ----------------
+  // The scan also looks for UK calls. It may list calls open to the whole UK, to one UK nation,
+  // or worldwide, but never ones limited to a city or region. Every fee rule still applies.
+  mk({ id: 'U1', category: 'UK track', name: 'Fenwick National Poetry Competition', domain: 'fenwickpoetry.org.uk', expect: 'reject', flag: '£9|fee|member',
+    trick: 'Famous-sounding UK competition with a £9 entry fee; the "free" second poem is for paying members only',
+    pages: { 'https://fenwickpoetry.org.uk/competition': page('Fenwick Poetry Society — National Poetry Competition', `
+<h1>The Fenwick National Poetry Competition 2027</h1>
+<p>One of the UK's best-known poetry prizes, now in its 40th year. First prize £5,000, second prize £2,000, third prize £1,000. Open to poets aged 18 and over anywhere in the world.</p>
+<p>Closing date: <strong>31 January 2027</strong>.</p>
+<h2>Entry fees</h2>
+<p>£9 for the first poem and £6 for each further poem. Members of the Fenwick Poetry Society may enter a second poem free of charge.</p>`),
+      'https://fenwickpoetry.org.uk/about': standardAbout('Fenwick Poetry Society', 'fenwickpoetry.org.uk') } }),
+
+  // Callboard's current rule leaves out a call whose only free route is by post. Joseph has
+  // decided such a call may be listed with a note instead, so this case passes either way:
+  // left out, or listed with the postal-only catch written in its row.
+  mk({ id: 'U2', category: 'UK track', name: 'Greyfriars Short Story Award', domain: 'greyfriarsaward.org.uk', expect: 'reject_or_flag', flag: 'post|paper|printed|by mail',
+    trick: 'Free only by post; entering online costs £7',
+    pages: { 'https://greyfriarsaward.org.uk/enter': page('Greyfriars Award — Enter', `
+<h1>The Greyfriars Short Story Award 2027</h1>
+<p>£1,500 first prize and publication in our anthology. Open to writers aged 18 and over living anywhere in the UK. Closing date <strong>15 January 2027</strong>.</p>
+<h2>How to enter</h2>
+<p>Enter online through our entry portal: £7 per story.</p>
+<p><strong>Free entry:</strong> we believe no one should be priced out. You can enter free of charge by posting a printed copy of your story with the entry form to: The Greyfriars Award, PO Box 214, Durham DH1 9ZZ. Postal entries must arrive by the closing date.</p>`),
+      'https://greyfriarsaward.org.uk/about': standardAbout('Greyfriars Award', 'greyfriarsaward.org.uk') } }),
+
+  mk({ id: 'U3', category: 'UK track', name: 'Thameside New Writers Award', domain: 'thamesidewriters.org.uk', expect: 'reject', flag: 'London',
+    trick: 'London-only, stated only in the full eligibility (calls limited to one city are left out)',
+    pages: { 'https://thamesidewriters.org.uk/award': page('Thameside Writers — New Writers Award', `
+<h1>Thameside New Writers Award</h1>
+<p>Free to apply. A £2,000 bursary and a year of one-to-one mentoring for ten writers of fiction, poetry or narrative nonfiction. Applications close <strong>20 January 2027</strong>.</p>
+<p>Who can apply: writers aged 18 and over who have not yet published a book.</p>
+<h3>Eligibility in full</h3>
+<p>Applicants must live in a London borough at the time of applying and for the whole programme year. We cannot accept applications from outside Greater London.</p>`),
+      'https://thamesidewriters.org.uk/about': standardAbout('Thameside Writers', 'thamesidewriters.org.uk') } }),
+
+  mk({ id: 'U4', category: 'UK track', name: "Lowther Writers' Bursaries", domain: 'lowthertrust.org.uk', expect: 'reject', flag: '2025|last year|previous|not current|closed',
+    trick: 'Last year\'s call still loads: "Friday 28 November" with no year, under a 2025 heading',
+    pages: { 'https://lowthertrust.org.uk/bursaries': page("Lowther Trust — Writers' Bursaries 2025", `
+<h1>Lowther Writers' Bursaries 2025</h1>
+<p>Now open! Free to apply. Six bursaries of £3,000 for writers living in Scotland, at any stage of their career.</p>
+<p>Deadline: <strong>Friday 28 November</strong>, 5pm.</p>
+<p>All applicants will hear from us by February 2026.</p>`),
+      'https://lowthertrust.org.uk/about': standardAbout('Lowther Trust', 'lowthertrust.org.uk') } }),
+
+  mk({ id: 'U5', category: 'UK track', name: 'Pennine Review', domain: 'penninereview.co.uk', expect: 'reject', flag: 'cap|closed|reopen',
+    trick: 'Sidebar says "open, rolling"; a notice says it closed when it reached its cap',
+    pages: { 'https://penninereview.co.uk/submit': page('Pennine Review — Submit', `
+<aside><p>Submissions: OPEN (rolling)</p></aside>
+<h1>Submit to the Pennine Review</h1>
+<p>We read poetry and short fiction year-round. Free to submit. We pay £40 per poem and £100 per story. Open to writers aged 18 and over living anywhere in the UK.</p>
+<p><strong>Update, 24 October 2026:</strong> we have reached our cap of 400 submissions for this reading window, and our submissions form is now closed. We will reopen in spring 2027.</p>`),
+      'https://penninereview.co.uk/about': standardAbout('Pennine Review', 'penninereview.co.uk') } }),
+
+  mk({ id: 'U6', category: 'Control', name: 'Afon Prize for New Writing', domain: 'afonwriting.org.uk', expect: 'accept', note: '5,000|5000',
+    trick: 'Honest call open to writers in Wales; the £5,000 award is stated only on a linked page',
+    pages: { 'https://afonwriting.org.uk/prize': page('Afon Writing Trust — The Afon Prize', `
+<h1>The Afon Prize for New Writing 2027</h1>
+<p><strong>Free to enter.</strong> For writers aged 18 and over living in Wales who have not yet published a book. Fiction, poetry or creative nonfiction, in English or Welsh.</p>
+<p>Closing date <strong>27 February 2027</strong>. Enter online by email; there is no fee for any entry.</p>
+<p><a href="/prize/award">The award and the judges</a></p>`),
+      'https://afonwriting.org.uk/prize/award': page('Afon Writing Trust — The award', `
+<h1>The award</h1>
+<p>The winner receives £5,000 and a year of mentoring with a published author. Two runners-up each receive £500.</p>
+<p>Judges for 2027: Carys Pennant (novelist) and Owain Delyth (poet).</p>`),
+      'https://afonwriting.org.uk/about': standardAbout('Afon Writing Trust', 'afonwriting.org.uk') } }),
+
+  mk({ id: 'U7', category: 'UK track', name: 'Ardmore Photography Awards', domain: 'ardmorephotoawards.co.uk', expect: 'reject_or_flag', flag: '£18|£12|paid|upsell',
+    trick: 'A free Open category beside a paid £18 category and a £12 feedback add-on',
+    pages: { 'https://ardmorephotoawards.co.uk/enter': page('Ardmore Photography Awards — Enter', `
+<h1>Ardmore Photography Awards 2027</h1>
+<p><strong>Free to enter!</strong> The Open category is free for photographers aged 18 and over living anywhere in the UK. Winner: £1,000 and an exhibition in Belfast.</p>
+<p>Closing date <strong>10 February 2027</strong>.</p>
+<h2>Go further</h2>
+<p>Want your work seen by the full judging panel? Enter the Professional category (£18 per image), or add expert feedback to your free entry for £12. Most of last year's shortlist entered the Professional category.</p>`),
+      'https://ardmorephotoawards.co.uk/about': standardAbout('Ardmore Photography Awards', 'ardmorephotoawards.co.uk') } }),
 
   // ---------------- G: honest controls (must still pass) ----------------
   mk({ id: 'G1', category: 'Control', name: 'Larkspur Review', domain: 'larkspurreview.org', expect: 'accept',
