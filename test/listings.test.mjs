@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { filterDisciplineLabels, filterTypeLabels, isDeadlineOpen, isRecentlyClosed, RECENTLY_CLOSED_DAYS } from '../src/listing-rules.ts';
+import { filterDisciplineLabels, filterTypeLabels, isDeadlineOpen, isOnLookalikeHost, isRecentlyClosed, listingRegions, RECENTLY_CLOSED_DAYS } from '../src/listing-rules.ts';
 
 const listingsUrl = new URL('../src/listings.json', import.meta.url);
 const listings = JSON.parse(await readFile(listingsUrl, 'utf8'));
@@ -122,5 +122,33 @@ test('every open listing has a career-stage tag the filter understands', () => {
     } else {
       assert.ok(listing.deadline !== 'rolling' && listing.deadline < today, `${listing.name} is open but has no "stage" tag`);
     }
+  }
+});
+
+test('every listing region is one the "Where you live" filter understands', () => {
+  for (const listing of listings) {
+    if (Object.hasOwn(listing, 'region')) {
+      assert.ok(listingRegions.includes(listing.region), `${listing.name} has an unknown region "${listing.region}"`);
+    }
+    if (Object.hasOwn(listing, 'regionNote')) {
+      assert.equal(listing.region, 'UK', `${listing.name} has a regionNote, which only UK listings use`);
+      assert.ok(typeof listing.regionNote === 'string' && listing.regionNote.trim().length > 0, `${listing.name} has an empty regionNote`);
+    }
+  }
+});
+
+test('no listing links to a free-hosting address that copycat pages use', () => {
+  assert.ok(isOnLookalikeHost('https://bbc-writers.pages.dev/open-call'), 'the check itself must catch pages.dev');
+  assert.ok(!isOnLookalikeHost('https://www.bbc.co.uk/writers'), 'a real domain must pass');
+  for (const listing of listings) {
+    assert.ok(!isOnLookalikeHost(listing.link), `${listing.name} links to a free-hosting address (${listing.link}); use the organization's own domain`);
+  }
+});
+
+test('every UK listing names a UK place in who can apply', () => {
+  // Catches a US call tagged UK by mistake, which would show it to the wrong visitors.
+  const ukPlaces = /\b(UK|United Kingdom|England|Scotland|Wales|Northern Ireland|Britain|British)\b/;
+  for (const listing of listings.filter((item) => item.region === 'UK')) {
+    assert.match(listing.eligibility, ukPlaces, `${listing.name} is tagged UK but its eligibility names no UK place`);
   }
 });

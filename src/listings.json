@@ -305,7 +305,8 @@
     "link": "https://theatre503.com/the-503studio/award27/",
     "verified": "2026-11-16",
     "note": "Closes at midnight UK time on January 31, 2027, so send it a day early to be safe. The winner gives Theatre503 an exclusive licence to produce the play for up to 18 months.",
-    "stage": "early"
+    "stage": "early",
+    "region": "International"
   },
   {
     "name": "Heartland Theatre 10-Minute Play Festival",
@@ -384,7 +385,8 @@
     "link": "https://www.worldphoto.org/blogs/01-06-26/sony-world-photography-awards-2027-have-just-launched",
     "verified": "2026-11-16",
     "note": "Single Image entries close January 5, 2027 and Series entries close January 12, both at 4 PM UK time (11 AM Eastern). Read the terms before entering: they give the organizers a licence to use entered images to promote the awards.",
-    "stage": "open"
+    "stage": "open",
+    "region": "International"
   },
   {
     "name": "SmokeLong Quarterly Emerging Writer Fellowship (January–June 2027)",
@@ -418,7 +420,8 @@
     "link": "https://pulitzercenter.org/grants-fellowships/opportunities-journalists/global-reporting-grants",
     "verified": "2026-11-18",
     "note": "There is no deadline: grants are awarded on a rolling basis, and editors reply within two or three weeks. The grant covers reporting costs, not pay; the center expects outlets to pay journalists for their work.",
-    "stage": "established"
+    "stage": "established",
+    "region": "International"
   },
   {
     "name": "The Sun (photography)",
@@ -487,7 +490,8 @@
     "verified": "2026-11-18",
     "note": "The page says \"No fee to enter.\" Winners give a nonexclusive licence to publish the poem online and keep all other rights.",
     "aiPolicy": "Entries must be written without AI.",
-    "stage": "open"
+    "stage": "open",
+    "region": "International"
   },
   {
     "name": "Treehouse Climate Action Poem Prize 2027 (Academy of American Poets)",
@@ -520,7 +524,8 @@
     "verified": "2026-11-18",
     "note": "Entries go by email as an RTF file and close at 12:01 AM Pacific on February 1, 2027. The page says \"No entry fee.\"",
     "aiPolicy": "AI-generated stories are disqualified.",
-    "stage": "open"
+    "stage": "open",
+    "region": "International"
   },
   {
     "name": "Philip Roth Residence in Creative Writing (Bucknell University)",
@@ -554,7 +559,8 @@
     "link": "https://leahryanfund.org/apply-the-leah/",
     "verified": "2026-11-18",
     "note": "Closes December 15 or as soon as 400 applications arrive, whichever comes first. The page says \"There is no fee to apply.\"",
-    "stage": "early"
+    "stage": "early",
+    "region": "International"
   },
   {
     "name": "Jerome Fellowship 2027–29 (Playwrights' Center)",
@@ -623,7 +629,8 @@
     "verified": "2026-11-18",
     "note": "The submissions page says it is \"currently open\" for stories, nonfiction and art. Fiction buys first world electronic and print rights plus non-exclusive anthology rights.",
     "aiPolicy": "Work written or made by AI is not accepted.",
-    "stage": "open"
+    "stage": "open",
+    "region": "International"
   },
   {
     "name": "Foundation for Contemporary Arts Emergency Grants",
@@ -658,5 +665,98 @@
     "verified": "2026-11-18",
     "note": "Closes at 11:59 PM Eastern on January 3, 2027. The page says \"Apply for free by January 3.\"",
     "stage": "open"
+  },
+  {
+    "name": "Sony World Photography Awards 2027: Single Image",
+    "type": "contest",
+    "discipline": [
+      "Photography"
+    ],
+    "deadline": "2027-01-05",
+    "fee": 0,
+    "feeCondition": "Entering up to three images is free; entering more means buying an image bundle.",
+    "award": "Overall winner: $5,000 (USD), Sony equipment and a trip to the London awards ceremony; category winners receive Sony equipment and exhibition places",
+    "eligibility": "Anyone, anywhere; entrants under 16 need a parent or guardian's consent. Images must have been taken in 2026.",
+    "link": "https://www.worldphoto.org/open",
+    "verified": "2026-12-05",
+    "note": "The single-image side of the Sony awards, separate from the Series competition. Closes January 5, 2027 at 4:00 PM GMT.",
+    "stage": "open",
+    "aiPolicy": "Computer-generated content can't be the origin of an entry; entries must start from a photograph, and any editing must be described.",
+    "region": "International"
+  },
+  {
+    "name": "Women's Prize for Playwriting 2027",
+    "type": "contest",
+    "discipline": [
+      "Playwriting"
+    ],
+    "deadline": "2027-03-31",
+    "fee": 0,
+    "feeCondition": "",
+    "award": "Prize money and the chance of a production (the 2027 amount isn't stated on the official page)",
+    "eligibility": "Women and non-binary playwrights 16 and older living in the UK, the Republic of Ireland or a British Overseas Territory. One original full-length stage play in English (60 minutes or more) that hasn't been professionally produced.",
+    "link": "https://womensprizeforplaywriting.co.uk/",
+    "verified": "2026-12-05",
+    "note": "Closes at 5:00 PM (UK time) on March 31, 2027. Entries are not anonymous.",
+    "stage": "open",
+    "aiPolicy": "Plays must not be generated in whole or in part by AI.",
+    "region": "UK",
+    "regionNote": "UK & Ireland"
+  },
+  {
+    "name": "St Andrews Playwriting Award 2027",
+    "type": "contest",
+    "discipline": [
+      "Playwriting"
+    ],
+    "deadline": "2027-01-06",
+    "fee": 0,
+    "feeCondition": "",
+    "award": "A £8,610 commission and a professional production by the Byre and Tron theatres in autumn 2027, with a residency and mentoring; two other shortlisted writers receive £2,000 each",
+    "eligibility": "Playwrights living in Scotland who have not yet had a professional commission for a full-length play (over 60 minutes). You must be free to attend an event at the Byre Theatre on February 15, 2027.",
+    "link": "https://playwrightsstudio.co.uk/opportunities-news/st-andrews-playwriting-award-2027",
+    "verified": "2026-12-05",
+    "note": "Run by the Byre Theatre with Playwrights' Studio Scotland and the Tron Theatre. Closes at midday (UK time) on January 6, 2027; plays are for up to four performers and run 60 to 90 minutes.",
+    "stage": "early",
+    "aiPolicy": "Applicants confirm they did not use generative AI.",
+    "region": "UK",
+    "regionNote": "Scotland only"
+  },
+  {
+    "name": "Penguin WriteNow 2027",
+    "type": "fellowship",
+    "discipline": [
+      "Fiction"
+    ],
+    "deadline": "2027-01-10",
+    "fee": 0,
+    "feeCondition": "",
+    "award": "A year-long programme with a Penguin editor for a final handful of writers; editor feedback for the shortlist; a free online workshop for every applicant",
+    "eligibility": "Unpublished, unagented writers 18 and older living in the UK or Republic of Ireland, from Black, Asian or minority ethnic and/or lower socio-economic backgrounds (self-identified), writing fiction for children aged 7 to 12 (not YA).",
+    "link": "https://www.penguin.co.uk/company/creative-responsibility/writenow.html",
+    "verified": "2026-12-05",
+    "note": "Penguin Random House UK's programme for under-represented children's writers. Apply with a 250-word synopsis and a sample of up to 3,000 words by January 10, 2027.",
+    "stage": "early",
+    "region": "UK",
+    "regionNote": "UK & Ireland"
+  },
+  {
+    "name": "Arts Council of Wales: Creative Steps for Individuals",
+    "type": "grant",
+    "discipline": [
+      "Visual art"
+    ],
+    "deadline": "2027-02-10",
+    "fee": 0,
+    "feeCondition": "",
+    "award": "£500 to £7,500, plus access costs, for professional development",
+    "eligibility": "Artists 18 and older living in Wales, not in full-time education, who identify as ethnically and culturally diverse, D/deaf, disabled or neurodivergent, with experience or demonstrable potential as an artist.",
+    "link": "https://arts.wales/funding/individuals/creative-steps-for-individuals",
+    "verified": "2026-12-05",
+    "note": "Two stages: an expression of interest by 1:00 PM (UK time) on February 10, 2027, then a full application by March 3. It funds development rather than making new work; literature and film projects are funded elsewhere.",
+    "stage": "open",
+    "disclaimer": "The grant covers up to 90% of costs: you need to find the other 10% (cash or in kind) from a source other than the Arts Council of Wales or the National Lottery.",
+    "region": "UK",
+    "regionNote": "Wales only"
   }
 ]

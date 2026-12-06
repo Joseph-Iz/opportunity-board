@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { calendarFileFor, fitsStage, matchesSearch } from '../src/listing-rules.ts';
+import { calendarFileFor, fitsRegion, fitsStage, matchesSearch, regionTagFor } from '../src/listing-rules.ts';
 
 const listings = JSON.parse(await readFile(new URL('../src/listings.json', import.meta.url), 'utf8'));
 const find = (query) => listings.filter((item) => matchesSearch(item, query)).map((item) => item.name);
@@ -46,4 +46,20 @@ test('the career-stage filter matches who is looking', () => {
   assert.deepEqual([early, open, established, noStudents].map((item) => fitsStage(item, 'Starting out')), [true, true, false, true]);
   assert.deepEqual([early, open, established, noStudents].map((item) => fitsStage(item, 'Established')), [false, true, true, true]);
   assert.ok(fitsStage(established, 'All'));
+});
+
+test('the "Where you live" filter shows local calls plus the ones open internationally', () => {
+  const us = { name: 'a' };
+  const uk = { name: 'b', region: 'UK', regionNote: 'Scotland only' };
+  const intl = { name: 'c', region: 'International' };
+  assert.ok(fitsRegion(us, 'All') && fitsRegion(uk, 'All') && fitsRegion(intl, 'All'));
+  assert.ok(fitsRegion(us, 'US') && !fitsRegion(uk, 'US') && fitsRegion(intl, 'US'), 'a listing with no region counts as US');
+  assert.ok(!fitsRegion(us, 'UK') && fitsRegion(uk, 'UK') && fitsRegion(intl, 'UK'));
+  assert.equal(regionTagFor(us), null, 'US listings carry no place tag');
+  assert.equal(regionTagFor(uk), 'Scotland only');
+  assert.equal(regionTagFor({ region: 'UK' }), 'UK');
+  assert.equal(regionTagFor(intl), 'Open internationally');
+  const ukListings = listings.filter((item) => item.region === 'UK' || item.region === 'International');
+  assert.ok(ukListings.length > 0, 'the board should hold some calls open to UK applicants');
+  assert.ok(find('wales').includes('Arts Council of Wales: Creative Steps for Individuals'), 'place notes must be searchable');
 });

@@ -939,3 +939,4 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
 .stage-tag { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px; border: 1px dashed var(--line); color: var(--ink); font-size: 12px; font-weight: 700; white-space: nowrap; }
 .stage-early { background: var(--paper-deep); }
 .stage-established { background: var(--card); }
+.region-tag { background: var(--card); border-style: solid; }

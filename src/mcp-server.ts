@@ -26,6 +26,8 @@ export type Listing = {
   disclaimer?: string;
   pays?: string;
   aiPolicy?: string;
+  region?: string;
+  regionNote?: string;
 };
 
 const SERVER_VERSION = '1.0.0';
@@ -44,7 +46,7 @@ const listingTypes = ['submission', 'grant', 'residency', 'fellowship', 'contest
 const disciplines = filterDisciplineLabels.filter((label) => label !== 'All');
 
 const instructions = [
-  'Callboard (callboard.smythbook.com) is a free, ad-free board of opportunities for emerging writers and artists in the US:',
+  'Callboard (callboard.smythbook.com) is a free, ad-free board of opportunities for emerging writers and artists in the US and the UK:',
   'calls for submissions, grants, residencies, fellowships and contests.',
   'Every listing is free to apply and was checked by a person against the organization\'s own page on the "last verified" date shown.',
   'Use search_listings to find opportunities and get_listing for one listing in full.',
@@ -57,7 +59,7 @@ const tools = [
     title: 'Search Callboard listings',
     description: [
       'Search Callboard\'s human-verified, free-to-apply opportunities for writers, photographers and visual artists:',
-      'calls for submissions, grants, residencies, fellowships and contests open to US adults.',
+      'calls for submissions, grants, residencies, fellowships and contests open to US adults, plus a growing set open to people in the UK or worldwide (each listing says who can apply).',
       'Returns matching listings sorted by deadline (soonest first), each with its id, deadline, fee, award, eligibility,',
       'official page link and the date a person last verified it. Only open listings are returned unless status says otherwise.',
       'All filters are optional; with none, it returns the open listings closing soonest.',
@@ -181,6 +183,13 @@ const deadlineText = (listing: Listing, today: string) => {
   return `${longDate(listing.deadline)}${closed ? ' (closed)' : ''}`;
 };
 
+// Where applicants can live: a listing with no region is open to US adults (the board's usual case).
+const whereText = (listing: Listing) => {
+  if (listing.region === 'UK') return listing.regionNote?.trim() ? `UK (${listing.regionNote.trim()})` : 'UK';
+  if (listing.region === 'International') return 'Applicants in many countries, including the US and UK';
+  return 'US';
+};
+
 const linkText = (listing: Listing) => safeOfficialUrl(listing.link) ?? 'Link unavailable';
 
 function summary(listing: Listing, today: string, position: number): string {
@@ -192,6 +201,7 @@ function summary(listing: Listing, today: string, position: number): string {
     `   Fee: ${feeText(listing)}`,
     `   Award: ${listing.award}`,
     `   Eligibility: ${listing.eligibility}`,
+    `   Open to: ${whereText(listing)}`,
     `   Official page: ${linkText(listing)}`,
     `   Last verified: ${longDate(listing.verified)}`,
   ].join('\n');
@@ -207,6 +217,7 @@ function detail(listing: Listing, today: string): string {
     `Fee: ${feeText(listing)}`,
     `Award: ${listing.award}`,
     `Eligibility: ${listing.eligibility}`,
+    `Open to: ${whereText(listing)}`,
     `About: ${listing.note}`,
   ];
   if (listing.disclaimer?.trim()) lines.push(`Good to know: ${listing.disclaimer}`);
@@ -266,6 +277,7 @@ export function searchListings(listings: Listing[], args: Record<string, unknown
       const haystack = fold([
         listing.name, listing.type, listing.discipline.join(' '), listing.award, listing.eligibility,
         listing.note, listing.feeCondition, listing.disclaimer ?? '', listing.pays ?? '', listing.aiPolicy ?? '',
+        listing.region ?? 'US', listing.regionNote ?? '',
       ].join(' '));
       if (!words.every((word) => haystack.includes(word))) return false;
     }
