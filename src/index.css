@@ -694,6 +694,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible {
      the full text is always shown on the same listing in the list below. */
   .feature-card .listing-disclaimer { margin-top: 4px; padding: 6px 8px; font-size: 13px; }
   .feature-card .listing-disclaimer > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .feature-card .fee-limit-note > span { display: block; -webkit-line-clamp: unset; overflow: visible; }
   .feature-card-2, .feature-card-3 { transform: none; }
   .feature-topline { gap: 4px; }
   .feature-heading-tags { gap: 4px; }
