@@ -43,7 +43,7 @@ Each case runs 3 times, and a case passes only if all 3 runs pass.
 
 The test tool's dependencies are not shipped with the website; the site's own dependencies are audited separately on every change.
 
-In November 2026 promptfoo was updated to 0.125.1 and the safe automatic fixes were applied. Four packages that promptfoo itself pins still had known issues: `@hono/node-server`, `basic-ftp`, `glob` and `minimatch`. The `overrides` block in `package.json` tells npm to install a patched version of each instead of the one promptfoo asks for. With those in place `npm audit` reports no findings, and the free dry run gives the same result as before for every case.
+In December 2026 promptfoo was updated to 0.127.0. Two packages it brings in were still pinned to versions with known issues: `cross-spawn` (pinned by promptfoo's opencode and MCP libraries) and `ws` (pinned by the socket.io client). The `overrides` block in `package.json` tells npm to install a patched version of each instead. The four overrides added in November (`@hono/node-server`, `basic-ftp`, `glob` and `minimatch`) were removed, because promptfoo 0.127.0 already asks for safe versions of them. With this in place `npm audit` reports no findings.
 
 When promptfoo next updates, try removing the `overrides` block: if `npm audit` is still clean without it, it is no longer needed.
 
