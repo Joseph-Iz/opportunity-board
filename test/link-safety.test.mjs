@@ -32,7 +32,7 @@ test('every listing link passes the page safety check', () => {
 });
 
 test('every listing is free to apply', () => {
-  // The site promises "Real opportunities never ask you to pay to be considered."
+  // The site promises "Every opportunity listed here has a free way to apply."
   for (const listing of listings) {
     assert.equal(listing.fee, 0, `${listing.name} charges a fee ($${listing.fee}); fee-based calls are not listed`);
   }
