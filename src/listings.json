@@ -801,43 +801,5 @@
     "stage": "open",
     "region": "UK",
     "regionNote": "North of England only"
-  },
-  {
-    "name": "Visual Artist and Craft Maker Awards: Glasgow (winter round)",
-    "type": "grant",
-    "discipline": [
-      "Visual art",
-      "Photography"
-    ],
-    "deadline": "2027-02-02",
-    "fee": 0,
-    "feeCondition": "",
-    "award": "A fixed bursary of £500 or £1,000, with personal access costs considered separately",
-    "eligibility": "Visual artists and craft makers based or resident in Glasgow, Scotland, who can show relevant experience and an ongoing commitment to developing their practice.",
-    "link": "https://www.glasgowlife.org.uk/arts-music-and-culture/arts-opportunities/visual-artist-and-craft-makers-awards",
-    "verified": "2026-12-06",
-    "note": "Run by Glasgow Life with Creative Scotland. Apply by email by 5:00 PM (UK time) on February 2, 2027, using the form on the page. A public grant with no application fee mentioned.",
-    "stage": "open",
-    "region": "UK",
-    "regionNote": "Glasgow only"
-  },
-  {
-    "name": "Visual Artist and Craft Maker Awards: Edinburgh (winter round)",
-    "type": "grant",
-    "discipline": [
-      "Visual art",
-      "Photography"
-    ],
-    "deadline": "2027-02-02",
-    "fee": 0,
-    "feeCondition": "",
-    "award": "A fixed bursary of £500 or £1,000",
-    "eligibility": "Visual artists and craft makers living or keeping a studio in Edinburgh, Scotland.",
-    "link": "https://www.edinburgh.gov.uk/leisure-sport-culture/visual-artist-craft-makers-awards-vacma-edinburgh",
-    "verified": "2026-12-06",
-    "note": "Run by the City of Edinburgh Council with Creative Scotland. The deadline is 5:00 PM (UK time) on February 2, 2027; read the guidance and download the form from the page. A public grant with no application fee mentioned.",
-    "stage": "open",
-    "region": "UK",
-    "regionNote": "Edinburgh only"
   }
 ]
