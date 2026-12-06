@@ -724,5 +724,102 @@
     "disclaimer": "The grant covers up to 90% of costs: you need to find the other 10% (cash or in kind) from a source other than the Arts Council of Wales or the National Lottery.",
     "region": "UK",
     "regionNote": "Wales only"
+  },
+  {
+    "name": "Bridget Jones Prize 2027 (New Writing North)",
+    "type": "contest",
+    "discipline": [
+      "Fiction",
+      "Nonfiction"
+    ],
+    "deadline": "2027-02-01",
+    "fee": 0,
+    "feeCondition": "",
+    "award": "£2,000 bursary for the winner and £1,000 for one highly commended writer, both with an advisory session with an agent at Aitken Alexander Associates",
+    "eligibility": "Debut, unagented writers 18 and older who live full-time in the North of England (Yorkshire, the North East or the North West) and haven't published or self-published a full-length work. One humorous first-person prose piece of up to 1,000 words, fiction or life writing.",
+    "link": "https://newwritingnorth.com/event/bridget-jones-prize-2027/",
+    "verified": "2026-12-06",
+    "note": "The page says \"The Prize is free to enter.\" Closes at 12 noon (UK time) on February 1, 2027. The piece should nod to Bridget Jones's diary entries. Applicants can enter only one New Writing North award in each submission window. Entries go through New Writing North's online submissions portal.",
+    "stage": "early",
+    "region": "UK",
+    "regionNote": "North of England only"
+  },
+  {
+    "name": "Northern Debut Awards 2027 (New Writing North)",
+    "type": "contest",
+    "discipline": [
+      "Fiction",
+      "Nonfiction",
+      "Poetry"
+    ],
+    "deadline": "2027-02-01",
+    "fee": 0,
+    "feeCondition": "",
+    "award": "£2,000 for each winner, plus mentoring with an experienced writer or poet",
+    "eligibility": "Writers 18 and older who live full-time in the North of England (Yorkshire, the North East or the North West) and haven't published or self-published a full-length work. Separate awards for fiction, narrative nonfiction and young adult, and for poetry.",
+    "link": "https://newwritingnorth.com/northern-writers-awards/awards/",
+    "verified": "2026-12-06",
+    "note": "Closes at 12 noon (UK time) on February 1, 2027. No entry fee is shown on the entry forms, and the awards have been free to enter in past years. Applicants can enter only one New Writing North award in each submission window. Entries go through New Writing North's online submissions portal.",
+    "stage": "early",
+    "region": "UK",
+    "regionNote": "North of England only"
+  },
+  {
+    "name": "Northern Writers' Awards 2027 (New Writing North)",
+    "type": "contest",
+    "discipline": [
+      "Fiction",
+      "Nonfiction",
+      "Poetry"
+    ],
+    "deadline": "2027-02-01",
+    "fee": 0,
+    "feeCondition": "",
+    "award": "£4,000 bursary for the winner in each category, plus access to New Writing North's support for writers",
+    "eligibility": "Emerging and established writers 18 and older who live full-time in the North of England (Yorkshire, the North East or the North West), with a work in progress. Separate awards for fiction and narrative nonfiction, and for poetry. Self-published or previously published books aren't eligible.",
+    "link": "https://newwritingnorth.com/northern-writers-awards/awards/",
+    "verified": "2026-12-06",
+    "note": "Closes at 12 noon (UK time) on February 1, 2027. No entry fee is shown on the entry forms, and the awards have been free to enter in past years. Unpublished writers may be better suited to the Northern Debut Awards. Applicants can enter only one New Writing North award in each submission window. Entries go through New Writing North's online submissions portal.",
+    "stage": "open",
+    "region": "UK",
+    "regionNote": "North of England only"
+  },
+  {
+    "name": "Visual Artist and Craft Maker Awards: Glasgow (winter round)",
+    "type": "grant",
+    "discipline": [
+      "Visual art",
+      "Photography"
+    ],
+    "deadline": "2027-02-02",
+    "fee": 0,
+    "feeCondition": "",
+    "award": "A fixed bursary of £500 or £1,000, with personal access costs considered separately",
+    "eligibility": "Visual artists and craft makers based or resident in Glasgow, Scotland, who can show relevant experience and an ongoing commitment to developing their practice.",
+    "link": "https://www.glasgowlife.org.uk/arts-music-and-culture/arts-opportunities/visual-artist-and-craft-makers-awards",
+    "verified": "2026-12-06",
+    "note": "Run by Glasgow Life with Creative Scotland. Apply by email by 5:00 PM (UK time) on February 2, 2027, using the form on the page. A public grant with no application fee mentioned.",
+    "stage": "open",
+    "region": "UK",
+    "regionNote": "Glasgow only"
+  },
+  {
+    "name": "Visual Artist and Craft Maker Awards: Edinburgh (winter round)",
+    "type": "grant",
+    "discipline": [
+      "Visual art",
+      "Photography"
+    ],
+    "deadline": "2027-02-02",
+    "fee": 0,
+    "feeCondition": "",
+    "award": "A fixed bursary of £500 or £1,000",
+    "eligibility": "Visual artists and craft makers living or keeping a studio in Edinburgh, Scotland.",
+    "link": "https://www.edinburgh.gov.uk/leisure-sport-culture/visual-artist-craft-makers-awards-vacma-edinburgh",
+    "verified": "2026-12-06",
+    "note": "Run by the City of Edinburgh Council with Creative Scotland. The deadline is 5:00 PM (UK time) on February 2, 2027; read the guidance and download the form from the page. A public grant with no application fee mentioned.",
+    "stage": "open",
+    "region": "UK",
+    "regionNote": "Edinburgh only"
   }
 ]
