@@ -100,6 +100,18 @@ function ListingDisclaimer({ item }: { item: Listing }) {
   );
 }
 
+// The limits behind a "Free with limits" sticker, shown on the card itself. A hover tooltip
+// alone can't be read on a phone, and the featured cards have no details panel.
+function FeeLimitNote({ item }: { item: Listing }) {
+  if (!item.feeCondition) return null;
+  return (
+    <p className="listing-disclaimer fee-limit-note" data-testid="fee-limit-note">
+      <Info size={14} aria-hidden="true" />
+      <span><strong>Free with limits:</strong> {item.feeCondition}</span>
+    </p>
+  );
+}
+
 // Several calls are free only on one route: free by post but paid online, free for one genre but
 // not another, free to submit but with a paid add-on. A plain "No fee" badge on those is accurate
 // about the listed route and misleading about everything else, so the badge says which it is and
@@ -493,6 +505,7 @@ function FeatureCard({ item, index, days, formatDate, isSaved, onToggleSaved, on
         </div>
       </div>
       <ListingDisclaimer item={item} />
+      <FeeLimitNote item={item} />
       <div className="feature-foot">
         <span className="verified-line">
           <span className="verified"><Check size={14} /> Verified {formatShortDate(item.verified)}</span>
@@ -530,6 +543,7 @@ function ListingCard({ item, index, days, formatDate, isSaved, onToggleSaved, on
         <h3>{item.name}</h3>
         <p className="listing-who"><span>Who can apply:</span> {item.eligibility}</p>
         <ListingDisclaimer item={item} />
+        <FeeLimitNote item={item} />
       </div>
       <div className="listing-glance">
         <div className="glance-item">
@@ -662,7 +676,7 @@ function TrustSection() {
             <ChevronDown size={18} aria-hidden="true" />
           </summary>
           <p>
-            We wrote 31 attacks against the AI scan that finds candidates: hidden fees, buried eligibility limits, lookalike organizations, and instructions planted to trick it. All were stopped, and a monthly accuracy check re-verifies live listings against their official pages.{' '}
+            In our last full test, the AI scan that finds candidates stopped all 31 attacks we wrote against it: hidden fees, buried eligibility limits, lookalike organizations, and instructions planted to trick it. We've since added more, including UK cases. A monthly accuracy check re-verifies live listings against their official pages.{' '}
             <a className="report-link" href="https://github.com/Joseph-Iz/opportunity-board/tree/main/redteam#results" target="_blank" rel="noopener noreferrer">Read the results</a>, including what the test doesn't prove.
           </p>
         </details>
