@@ -16,7 +16,6 @@ import {
 } from 'lucide-react';
 import listings from './listings.json';
 import { calendarFileFor, filterDisciplineLabels, filterTypeLabels, fitsRegion, fitsStage, isDeadlineOpen, isRecentlyClosed, type ListingStage, matchesSearch, RECENTLY_CLOSED_DAYS, regionFilterLabels, regionTagFor, reportUrlFor, safeOfficialUrl, stageFilterLabels, stageTagLabels } from './listing-rules';
-import { CampusEdition } from './campus';
 import { PrepareGuide } from './prepare';
 import { ConnectorGuide, PrivacyPage } from './policy-pages';
 import { countCalendar, countFilter, countReportClick, countSave, countShare, countView } from './analytics';
@@ -685,14 +684,13 @@ function TrustSection() {
   );
 }
 
-// The site's pages (the board, the campus edition preview, the submission guide, the privacy
+// The site's pages (the board, the submission guide, the privacy
 // policy and the Claude connector guide) have no server, so the address after "#" picks which one shows. main.tsx wraps it in an error boundary.
 function App() {
   const view = useView();
   const theme = useTheme();
   const chrome: ChromeProps = { view, ...theme };
   useEffect(() => { countView(view); }, [view]);
-  if (view === 'campus') return <CampusEdition chrome={chrome} />;
   if (view === 'prepare') return <PrepareGuide chrome={chrome} />;
   if (view === 'privacy') return <PrivacyPage chrome={chrome} />;
   if (view === 'claude') return <ConnectorGuide chrome={chrome} />;

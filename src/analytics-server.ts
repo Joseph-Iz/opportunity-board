@@ -19,7 +19,7 @@ type NamedRow = { name: string };
 // Messages are a few dozen bytes; anything larger is refused before it is read.
 const MAX_BODY_BYTES = 1024;
 
-export const pageNames = ['board', 'campus', 'prepare', 'privacy', 'claude'] as const;
+export const pageNames = ['board', 'prepare', 'privacy', 'claude'] as const;
 export const reportPlaces = ['card', 'details', 'header', 'footer', 'guide'] as const;
 const filterGroups = ['type', 'discipline', 'stage', 'region'] as const;
 

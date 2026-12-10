@@ -6,12 +6,11 @@ import { reportUrlFor, safeOfficialUrl } from './listing-rules';
 // The parts every page of the site shares: which page is showing, the light/dark setting,
 // the header, the footer and the checked "official page" link.
 
-export type View = 'board' | 'campus' | 'prepare' | 'privacy' | 'claude';
+export type View = 'board' | 'prepare' | 'privacy' | 'claude';
 
 // The site has no server-side pages, so the part of the address after "#" picks the page.
 // Anything else (such as #how-this-list-is-kept) is a jump link within the main board.
 const hashViews: Record<string, View> = {
-  '#campus': 'campus',
   '#prepare': 'prepare',
   '#privacy': 'privacy',
   '#claude': 'claude',
@@ -21,7 +20,6 @@ const viewFromHash = (hash: string): View => hashViews[hash] ?? 'board';
 
 const pageTitles: Record<View, string> = {
   board: 'Callboard by SmythBook: free, verified calls for writers and artists',
-  campus: 'Campus edition preview · Callboard',
   prepare: 'Preparing your submission · Callboard',
   privacy: 'Privacy · Callboard',
   claude: 'Use Callboard in Claude · Callboard',
@@ -39,7 +37,7 @@ export function useView(): View {
   useEffect(() => {
     document.title = pageTitles[view];
     const hash = window.location.hash;
-    if (['', '#board', '#campus', '#prepare', '#privacy', '#claude'].includes(hash)) {
+    if (['', '#board', '#prepare', '#privacy', '#claude'].includes(hash)) {
       window.scrollTo(0, 0);
     } else {
       // A jump link that also switched pages: the target only exists now, so scroll to it here.
@@ -87,7 +85,6 @@ export const formatLongDate = (date: string) => new Date(`${date}T00:00:00Z`).to
 
 const sections: { view: View; href: string; label: string; pill?: string }[] = [
   { view: 'board', href: '#board', label: 'The board' },
-  { view: 'campus', href: '#campus', label: 'Campus edition: U of U', pill: 'Preview' },
   { view: 'prepare', href: '#prepare', label: 'Submission guide' },
 ];
 

@@ -3,11 +3,10 @@
 // DB is the Cloudflare D1 database bound to the Pages project under that name (Settings →
 // Bindings); until it is bound, the counter accepts messages and saves nothing.
 import listings from '../../src/listings.json';
-import campusListings from '../../src/campus-listings.json';
 import { type CounterDb, handleCounter } from '../../src/analytics-server.ts';
 import { filterDisciplineLabels, filterTypeLabels, regionFilterLabels, stageFilterLabels } from '../../src/listing-rules.ts';
 
-const allListings = [...listings, ...campusListings];
+const allListings = listings;
 const filterValues = [...filterTypeLabels, ...filterDisciplineLabels, ...stageFilterLabels, ...regionFilterLabels];
 
 export const onRequest = ({ request, env }: { request: Request; env: { DB?: CounterDb } }) =>
