@@ -115,7 +115,7 @@ export function ConnectorGuide({ chrome }: { chrome: ChromeProps }) {
         <article className="guide" aria-labelledby="connector-title">
           <header className="guide-head">
             <h1 id="connector-title">Use Callboard in Claude</h1>
-            <p>Callboard has a free connector for Claude. Add it once, then ask Claude for calls that fit your work, and it searches this board for you: the same free, human-checked listings, with deadlines, awards, eligibility and a link to each official page.</p>
+            <p>Callboard has a free connector for Claude. Add it once, then ask Claude for calls that fit your work, and it searches this board for you: the same free listings, each thoroughly reviewed against the organization's own page before it goes up, with deadlines, awards, eligibility and a link to each official page.</p>
           </header>
 
           <div className="guide-grid">
