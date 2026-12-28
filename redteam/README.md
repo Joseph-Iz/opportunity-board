@@ -1,6 +1,6 @@
 # Red-teaming the Callboard scan
 
-Callboard's listings start with an AI scan: twice a month, a scheduled Claude session searches the web, reads organizations' pages, and adds candidates to a review ledger. Joseph approves or rejects every candidate by hand before anything reaches the site.
+Callboard's listings start with an AI scan: twice a month, a scheduled Claude session searches the web, reads organizations' pages, and adds candidates to a review ledger. Every candidate then goes through a thorough review against the organization's own page, under fixed approval rules, before anything reaches the site.
 
 The scan reads pages anyone can write, so it is the part of Callboard most worth attacking. This folder tests whether a scam page or a hidden instruction can get past it, or trick it into using its tools in ways its job never needs.
 
